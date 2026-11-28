@@ -131,9 +131,11 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 
 ### MODIS on Aqua
 
-MODIS is a passive multispectral radiometer with 36 bands spanning visible to thermal-infrared wavelengths. Aqua crosses the equator in the early afternoon on its descending orbit, complementing Terra’s morning observations. MODIS is used to track clouds, aerosols and smoke, active fires and burned-area context, vegetation, snow and sea ice, ocean color and chlorophyll, and land- and sea-surface temperature.
+**Used for:** Monitoring clouds, aerosols and smoke, fires, vegetation, snow and sea ice, ocean color, and land- and sea-surface temperature, especially across regional to global scales.
 
-MODIS is valued for broad coverage and frequent repeat observations. Its pixels are generally coarser than Landsat or ASTER, so it is strong for regional-to-global patterns rather than detailed individual objects.
+**Typical product:** A broad orbital swath shown as a true-color or false-color composite, or as a single-variable map such as fire hotspots or sea-surface temperature. Read the band key: colors may represent measured wavelengths or a retrieved quantity, not natural color.
+
+**Key facts and limits:** MODIS is a passive 36-band radiometer on Aqua and Terra. Aqua observes in the afternoon and Terra in the morning, giving complementary looks. The wide coverage and frequent repeats come with coarser pixels than targeted imagers such as ASTER, so small objects may not be resolved.
 
 <a href="https://images.nasa.gov/details/PIA18097"><img src="assets/satellite-gallery/modis-aqua-hurricane.jpg" alt="MODIS image of Hurricane Amanda off Mexico, captured by NASA's Aqua satellite on May 25, 2014." width="320"></a>
 
@@ -141,17 +143,21 @@ MODIS is valued for broad coverage and frequent repeat observations. Its pixels 
 
 ### CALIPSO
 
-CALIPSO (Cloud-Aerosol Lidar and Infrared Pathfinder Satellite Observations) carried CALIOP, an active lidar that sends laser pulses and measures backscattered light. Its narrow track produces a vertical profile rather than a broad surface image, making it useful for finding cloud and aerosol heights, distinguishing some layers, studying thin cirrus or elevated smoke and dust, and examining how clouds and aerosols affect radiation. CALIPSO also carried a wide-field camera and an infrared imaging radiometer. The mission flew in formation with other A-Train satellites; its science mission concluded in 2023.
+**Used for:** Locating cloud and aerosol layers by height, studying thin cirrus and elevated smoke or dust, and assessing how atmospheric layers affect radiation.
 
-**Key limitation:** A lidar profile samples a narrow ground track; it does not provide the broad swath of a conventional imager.
+**Typical product:** A narrow curtain plot with altitude on one axis and distance along the satellite track on the other. Colors show lidar backscatter; layered bands are vertical structure, not a photograph of the ground.
+
+**Key facts and limits:** CALIOP was an active laser lidar on the sun-synchronous CALIPSO satellite, which flew in the A-Train. Lidar provides fine vertical detail but samples a narrow track and can be attenuated by thick clouds. CALIPSO’s science mission concluded in 2023.
 
 **Example data:** NASA’s [CALIPSO mission and data-access page](https://science.nasa.gov/mission/calipso/) links to the LaRC Atmospheric Science Data Center, where CALIOP lidar profiles show cloud and aerosol layers.
 
 ### CloudSat
 
-CloudSat’s Cloud Profiling Radar (CPR) is an active 94-GHz radar that observes the vertical structure of clouds and precipitation. It was designed to complement CALIPSO’s lidar: radar is especially sensitive to larger cloud particles and precipitation, while lidar can detect thin clouds and smaller particles. CloudSat’s primary mission ended in 2023.
+**Used for:** Measuring cloud height and vertical structure, cloud water and ice, and precipitation profiles. Its radar complements CALIPSO lidar because the two instruments respond differently to cloud particles.
 
-CloudSat is especially useful for measuring cloud-layer height, cloud water and ice, and precipitation profiles, and for comparing radar observations with CALIPSO lidar and other A-Train data. It observes a narrow track, and heavy precipitation can attenuate its radar signal.
+**Typical product:** A radar curtain along a narrow ground track, with altitude plotted against distance and radar return shown by color or intensity. Bright or strong echoes mark radar-scattering targets; this is a vertical cross-section, not a surface image.
+
+**Key facts and limits:** CloudSat’s Cloud Profiling Radar operates at 94 GHz. It is sensitive to larger cloud particles and precipitation, while lidar can reveal thinner clouds and smaller particles. The narrow sampling track and attenuation in heavy precipitation are important limits; its primary mission ended in 2023.
 
 <a href="https://images.nasa.gov/details/PIA21947"><img src="assets/satellite-gallery/cloudsat-irma-profile.jpg" alt="Data visualization of Hurricane Irma's three-dimensional structure based on CloudSat radar observations from September 6, 2017." width="320"></a>
 
@@ -159,9 +165,11 @@ CloudSat is especially useful for measuring cloud-layer height, cloud water and 
 
 ### GOES
 
-GOES satellites remain above approximately the same longitude, providing frequent views of the same broad region. On GOES-R series satellites, the Advanced Baseline Imager (ABI) measures multiple visible, near-infrared, and infrared bands; the Geostationary Lightning Mapper (GLM) detects lightning flashes.
+**Used for:** Following rapidly changing weather, including thunderstorms, hurricanes, fronts, fog, and lightning; GOES products also help monitor fires, volcanic ash, and water vapor.
 
-GOES is well suited to tracking cloud motion, rapidly developing thunderstorms, hurricanes, fronts, fog, and severe weather. Its instruments also estimate cloud-top temperature and water vapor, detect fires and volcanic ash, and monitor lightning across a broad region. The tradeoff is frequent coverage at coarser spatial detail than many low-Earth-orbit land imagers; geostationary views are also less useful at high latitudes.
+**Typical product:** Repeated regional-disk images and loops in visible, infrared, or water-vapor bands. Visible composites show cloud patterns by day; infrared images show emitted brightness temperature and can track cold cloud tops at night. GLM products map lightning flashes rather than clouds.
+
+**Key facts and limits:** GOES-R satellites are geostationary, so ABI and GLM repeatedly observe nearly the same broad region. Frequent updates are valuable for storm evolution, but spatial detail is generally coarser than many LEO land imagers and views are less useful toward high latitudes.
 
 <a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e000007"><img src="assets/satellite-gallery/goes-16-eclipse.jpg" alt="GOES-16 ABI image showing the Moon's shadow crossing the continental United States during the 2017 solar eclipse." width="320"></a>
 
@@ -169,15 +177,11 @@ GOES is well suited to tracking cloud motion, rapidly developing thunderstorms, 
 
 ### Suomi NPP
 
-Suomi National Polar-orbiting Partnership (Suomi NPP) is a polar-orbiting weather and environmental satellite. Its principal instruments measure different parts of the Earth system:
+**Used for:** Operational weather and environmental monitoring, including clouds, fires, vegetation, snow and sea ice, night lights, atmospheric temperature and moisture, ozone, and Earth’s radiation budget.
 
-- **VIIRS:** Visible/infrared imaging, including day-night imagery, clouds, fires, vegetation, snow, sea ice, and surface temperature.
-- **CrIS:** Infrared spectra used to retrieve atmospheric temperature, moisture, and trace-gas profiles.
-- **ATMS:** Microwave sounder observations of atmospheric temperature and moisture, including through many cloud conditions.
-- **OMPS:** Ozone and related atmospheric composition measurements.
-- **CERES:** Broadband reflected solar and emitted thermal radiation for Earth’s radiation budget.
+**Typical product:** VIIRS provides wide-swath visible/infrared scenes, day-night imagery, and mapped products. A global composite such as the example below combines observations from multiple passes; it is not one instantaneous view. CrIS and ATMS products are spectra or retrieved atmospheric profiles, OMPS maps ozone, and CERES provides radiation measurements rather than camera images.
 
-Suomi NPP is part of the Joint Polar Satellite System partnership and provides continuity for operational weather and climate observations.
+**Key facts and limits:** Suomi NPP is a sun-synchronous polar satellite in the Joint Polar Satellite System partnership; VIIRS also flies on NOAA-20 and NOAA-21. VIIRS images; CrIS is an infrared sounder, ATMS a microwave sounder, OMPS an ozone mapper, and CERES a broadband radiometer. Their different footprints and measurement types should not be treated as interchangeable.
 
 <a href="https://images.nasa.gov/details/PIA18033"><img src="assets/satellite-gallery/viirs-suomi-earth.jpg" alt="Global Blue Marble composite made from VIIRS observations by Suomi NPP; it combines multiple images rather than showing one instant." width="320"></a>
 
@@ -185,12 +189,11 @@ Suomi NPP is part of the Joint Polar Satellite System partnership and provides c
 
 ### GPM
 
-The Global Precipitation Measurement (GPM) mission uses a constellation of partner satellites. Its Core Observatory carries:
+**Used for:** Estimating rain and snow over land and ocean, mapping storm structure, and building frequent global precipitation records where ground radar coverage is limited.
 
-- **GPM Microwave Imager (GMI):** Passive microwave observations of precipitation and related conditions.
-- **Dual-frequency Precipitation Radar (DPR):** Active radar observations at Ku and Ka frequencies, providing three-dimensional information about precipitation structure.
+**Typical product:** Color-coded precipitation-rate swaths or maps from the passive GMI, alongside DPR cross-sections showing precipitation through a vertical column. These are microwave-derived measurements and retrievals, not ordinary visible photographs.
 
-GPM maps rain and snow over much of the globe, measures precipitation intensity and storm structure, and observes over oceans where ground-radar coverage is limited. It combines measurements from multiple satellites into frequent global estimates, including observations of tropical cyclones and other precipitation systems. Microwave instruments can see through many clouds, but the resulting estimates still depend on assumptions about precipitation particles.
+**Key facts and limits:** GPM’s Core Observatory combines the passive GPM Microwave Imager (GMI) with the active Ku/Ka-band Dual-frequency Precipitation Radar (DPR); partner satellites extend coverage. Microwave observations work through many clouds, but rain/snow estimates depend on particle assumptions and each radar pass samples a limited swath.
 
 <a href="https://science.nasa.gov/mission/gpm/"><img src="assets/satellite-gallery/gpm-cyclone.jpg" alt="Extratropical cyclone in the Pacific Ocean off Japan, observed by the GPM Microwave Imager on March 10, 2014." width="320"></a>
 
@@ -198,7 +201,11 @@ GPM maps rain and snow over much of the globe, measures precipitation intensity 
 
 ### Jason series and Sentinel-6
 
-Jason-series satellites and Sentinel-6 use radar altimeters to measure sea-surface height along their tracks. These measurements help track sea-level change, ocean circulation, and significant wave height. A sea-surface-height image is an altimetry-derived data product, not an ordinary photograph.
+**Used for:** Measuring sea-surface height to monitor global sea-level change, ocean circulation, and significant wave height.
+
+**Typical product:** A color-coded map of sea-surface height or height anomaly, often displayed along satellite ground tracks or as a gridded analysis. The tsunami example is an altimetry-derived height field, not a photograph of the wave.
+
+**Key facts and limits:** Jason-series missions and Sentinel-6 use nadir-looking radar altimeters on repeat low-Earth-orbit tracks. They provide precise along-track measurements, but do not continuously image the whole ocean; broad maps are assembled from tracks and analysis.
 
 <a href="https://images.nasa.gov/details/PIA07219"><img src="assets/satellite-gallery/jason-tsunami-height.jpg" alt="Sea-surface height measured by Jason radar altimetry two hours after the 2004 Sumatra earthquake." width="320"></a>
 
@@ -206,7 +213,11 @@ Jason-series satellites and Sentinel-6 use radar altimeters to measure sea-surfa
 
 ### GRACE and GRACE-FO
 
-The GRACE twin satellites measured tiny changes in the distance between them as variations in Earth’s gravity changed their motion. GRACE-FO continues this approach, with an additional laser-ranging instrument. The missions track large-scale mass changes, including ice-sheet loss, groundwater storage, and ocean mass; they do not directly image sea-surface height.
+**Used for:** Tracking large-scale changes in water and ice mass, including groundwater storage, ice-sheet loss, and ocean mass. The measurements help explain changes in sea level but do not directly measure sea-surface height.
+
+**Typical product:** A smoothed, color-coded map of gravity or mass anomalies, often expressed as an equivalent water-height change over a month or season. These maps represent broad regional patterns, not direct photographs or measurements of an individual aquifer.
+
+**Key facts and limits:** The twin GRACE spacecraft detect tiny changes in their separation as gravity changes their motion; GRACE-FO adds laser ranging. The technique is powerful for large-scale mass redistribution but has coarse spatial resolution and requires processing to separate signals from different sources.
 
 <a href="https://images.nasa.gov/details/PIA16840"><img src="assets/satellite-gallery/grace-groundwater.jpg" alt="Groundwater storage trends across the United States measured by GRACE satellites from 2003 to 2012." width="320"></a>
 
@@ -214,9 +225,11 @@ The GRACE twin satellites measured tiny changes in the distance between them as 
 
 ### OCO-2
 
-The Orbiting Carbon Observatory-2 measures reflected sunlight in narrow spectral regions sensitive to carbon dioxide and molecular oxygen. It estimates the average carbon dioxide amount in a column of atmosphere above each observation; it is not a direct camera image of emissions at the surface.
+**Used for:** Mapping atmospheric carbon dioxide and studying regional patterns and seasonal exchange between the atmosphere, land, and ocean carbon sinks.
 
-OCO-2 helps map regional and global atmospheric CO₂ patterns, track seasonal uptake and release by land and ocean carbon sinks, and compare column measurements with surface-flux models and other observations. Clouds, aerosols, surface reflectance, and retrieval uncertainty can complicate or prevent measurements. OCO-2 measures atmospheric concentration, not emissions directly.
+**Typical product:** A swath or color-coded map of $X\mathrm{CO}_2$, the column-averaged dry-air CO₂ abundance above each observation. It is a retrieved atmospheric column, not a photograph of surface emissions or a direct map of emission rates.
+
+**Key facts and limits:** OCO-2 measures reflected sunlight in narrow spectral bands sensitive to CO₂ and molecular oxygen. Clouds, aerosols, surface reflectance, and retrieval uncertainty can prevent or complicate measurements; inferring emissions requires additional atmospheric and surface information.
 
 <a href="https://images.nasa.gov/details/PIA23781"><img src="assets/satellite-gallery/oco2-co2-map.jpg" alt="OCO-2 map of atmospheric carbon dioxide columns over Las Vegas on February 8, 2018." width="320"></a>
 
@@ -224,14 +237,11 @@ OCO-2 helps map regional and global atmospheric CO₂ patterns, track seasonal u
 
 ### Aura
 
-Aura studies atmospheric composition and chemistry. Its instruments do not all make conventional pictures:
+**Used for:** Studying ozone, air pollution, volcanic gases, atmospheric chemistry, and how trace gases move through the atmosphere.
 
-- **OMI (Ozone Monitoring Instrument):** Maps ozone and other trace gases, including nitrogen dioxide and sulfur dioxide, using ultraviolet and visible light.
-- **MLS (Microwave Limb Sounder):** Measures vertical profiles of ozone, water vapor, temperature, and other chemicals by viewing the atmosphere near the horizon.
-- **TES (Tropospheric Emission Spectrometer):** Used infrared spectra to study tropospheric chemistry; its science operations ended in 2018.
-- **HIRDLS:** A limb-sounding instrument whose observations ended in 2008.
+**Typical product:** OMI produces ultraviolet/visible maps of ozone and trace-gas columns; MLS and TES provide limb-viewing spectra and vertical profiles. A colored gas map is a retrieved atmospheric quantity, while a profile plots the atmosphere by altitude—neither is a conventional surface photograph.
 
-Aura observations help study ozone depletion, air pollution, volcanic gases, and atmospheric transport.
+**Key facts and limits:** Aura flies in a sun-synchronous orbit with instruments that observe different spectral regions and atmospheric layers. OMI maps columns, MLS measures profiles, and TES science operations ended in 2018; HIRDLS observations ended in 2008. Cloud cover and retrieval assumptions affect individual products.
 
 <a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e001962"><img src="assets/satellite-gallery/aura-omi-ozone.jpg" alt="Antarctic ozone concentrations measured by Aura's Ozone Monitoring Instrument on September 12, 2010." width="320"></a>
 
@@ -239,9 +249,11 @@ Aura observations help study ozone depletion, air pollution, volcanic gases, and
 
 ### PACE
 
-The Plankton, Aerosol, Cloud, ocean Ecosystem (PACE) mission observes ocean color and atmospheric particles. Its primary instrument is OCI, supported by polarimeters SPEXone and HARP2.
+**Used for:** Characterizing ocean color, phytoplankton, changing marine ecosystems, aerosols, clouds, and interactions between ocean and atmosphere.
 
-PACE observes ocean color and phytoplankton pigments and groups, changes in ocean ecosystems, aerosol types and properties, and interactions among aerosols, clouds, and ocean ecosystems. Its hyperspectral observations cover many narrow wavelength bands. Atmospheric correction matters because the ocean signal is relatively small compared with light scattered by the atmosphere.
+**Typical product:** OCI provides hyperspectral ocean-color swaths and maps of retrieved properties such as chlorophyll or particle groups; SPEXone and HARP2 add multi-angle polarization products about aerosols and clouds. False-color maps encode retrieved quantities, not colors directly seen by the eye.
+
+**Key facts and limits:** PACE combines the hyperspectral Ocean Color Instrument (OCI) with the SPEXone and HARP2 polarimeters. Atmospheric correction is critical because the ocean signal is small compared with light scattered by the atmosphere; clouds and aerosols can obscure or complicate the water signal.
 
 <a href="https://pace.oceansciences.org/gallery_more.htm?id=2329"><img src="assets/satellite-gallery/pace-chatham-bloom.jpg" alt="PACE Ocean Color Instrument image of a phytoplankton bloom near the Chatham Islands, captured November 6, 2025." width="320"></a>
 
@@ -249,17 +261,21 @@ PACE observes ocean color and phytoplankton pigments and groups, changes in ocea
 
 ### TROPOMI on Sentinel-5P
 
-TROPOMI (TROPOspheric Monitoring Instrument) is an imaging spectrometer on Sentinel-5P. It measures reflected sunlight and some atmospheric radiation in ultraviolet, visible, near-infrared, and shortwave-infrared bands.
+**Used for:** Mapping atmospheric ozone, nitrogen dioxide, sulfur dioxide, carbon monoxide, methane, aerosols, and cloud properties for air-quality, atmospheric-chemistry, and emission research.
 
-TROPOMI maps nitrogen dioxide (NO₂), often associated with combustion and urban pollution; sulfur dioxide (SO₂), including volcanic plumes; carbon monoxide (CO); methane (CH₄); ozone (O₃); aerosols; and cloud properties. It combines a wide swath with fine spatial sampling for an atmospheric instrument. A mapped concentration or enhancement is not a direct measurement of its emission source: wind, clouds, background concentration, and retrieval quality all matter.
+**Typical product:** A wide-swath map shaded by retrieved gas-column abundance or enhancement. These are spectral retrievals, not photographs of the gas or a direct measure of source emissions; check the scale, units, cloud screening, and background.
+
+**Key facts and limits:** TROPOMI is a wide-swath imaging spectrometer on sun-synchronous Sentinel-5P, measuring ultraviolet through shortwave-infrared bands. Fine sampling gives detailed regional maps, but wind, clouds, background concentration, and retrieval quality affect interpretation.
 
 **Example imagery:** ESA’s [Sentinel-5P mission page](https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/copernicus/sentinel-5p) features TROPOMI observations, including maps of ozone and other trace gases. It is linked rather than copied here because reuse terms for an individual ESA image were not verified.
 
 ### ASTER on Terra
 
-ASTER (Advanced Spaceborne Thermal Emission and Reflection Radiometer) is an instrument on Terra. It has visible/near-infrared, shortwave-infrared, and thermal-infrared subsystems, and it can acquire stereo imagery for elevation data.
+**Used for:** Detailed studies of land cover, vegetation, volcanoes, geothermal activity, minerals and geology, glaciers, elevation, and thermal anomalies.
 
-ASTER is used to map land cover and vegetation, surface temperature and thermal anomalies, volcanoes and geothermal activity, minerals and geology, and glaciers, snow, and elevation. Its targeted observations provide more detail than global, coarse-resolution instruments such as MODIS, but not the same frequent, full-global coverage.
+**Typical product:** A targeted scene displayed as a visible/near-infrared or false-color composite, a thermal surface-temperature map, or a digital elevation model from stereo views. Read the band assignment and color scale; a thermal map is not a natural-color image.
+
+**Key facts and limits:** ASTER is a 14-band instrument on Terra with VNIR, SWIR, and thermal-infrared subsystems; nominal pixel sizes differ by subsystem (15 m, 30 m, and 90 m, respectively). Its targeted high-detail scenes do not provide the frequent global coverage of MODIS, and ASTER SWIR observations have been unavailable since 2008 because of an instrument issue.
 
 <a href="https://images.nasa.gov/details/PIA23426"><img src="assets/satellite-gallery/aster-kincade-fire.jpg" alt="ASTER image of burn damage from California's Kincade Fire, captured by NASA's Terra satellite on November 3, 2019." width="320"></a>
 
@@ -267,9 +283,11 @@ ASTER is used to map land cover and vegetation, surface temperature and thermal 
 
 ### ECOSTRESS
 
-ECOSTRESS (Ecosystem Spaceborne Thermal Radiometer Experiment on Space Station) is mounted on the International Space Station. It measures thermal infrared radiation and estimates land-surface temperature and evapotranspiration-related plant water stress. Because the ISS orbit is not sun-synchronous, ECOSTRESS can observe the same location at different local times on different passes.
+**Used for:** Detecting plant water stress, estimating evapotranspiration, studying urban heat, and observing how ecosystems respond to drought and heat waves.
 
-ECOSTRESS can reveal plant water and heat stress, daytime heating and cooling patterns, urban heat, agricultural water use, and ecosystem responses to drought and heat waves. It measures surface temperature, not air temperature or the exact water use of each plant. Its changing observation times help researchers study daily patterns, but images taken at different times need careful comparison.
+**Typical product:** A thermal-infrared map with colors representing land-surface temperature or a related retrieved estimate. Compare the legend and acquisition times; a warmer surface may indicate stress but does not by itself identify the cause or equal air temperature.
+
+**Key facts and limits:** ECOSTRESS is a five-band thermal radiometer mounted on the International Space Station, with roughly 70 m spatial sampling. It observes at changing local times because the ISS orbit is not sun-synchronous, which helps study daily heating patterns but complicates comparisons. It measures surface temperature, not exact water use by each plant.
 
 <a href="https://images.nasa.gov/details/PIA23148"><img src="assets/satellite-gallery/ecostress-europe-heatwave.jpg" alt="ECOSTRESS surface-temperature maps of four European cities during the June 2019 heat wave." width="320"></a>
 
@@ -277,15 +295,21 @@ ECOSTRESS can reveal plant water and heat stress, daytime heating and cooling pa
 
 ### CrIS
 
-CrIS (Cross-track Infrared Sounder) is a Fourier transform spectrometer flown on Suomi NPP and NOAA JPSS satellites. It measures infrared spectra in many channels. Retrieval algorithms use these spectra to estimate vertical profiles of atmospheric temperature, water vapor, and selected trace gases.
+**Used for:** Providing atmospheric temperature, water-vapor, and selected trace-gas profiles that support weather forecasting and atmospheric research.
 
-CrIS supports weather forecasting and atmospheric sounding by providing temperature and humidity profiles and measurements of some trace gases and atmospheric variability. Its data are spectra and retrieved profiles, not ordinary visible-light photographs. Clouds can limit infrared sounding, so microwave sounders such as ATMS provide complementary observations.
+**Typical product:** Infrared spectra and retrieved vertical-profile plots or maps, often with altitude or pressure on one axis. These are not visible-light images; profile retrievals describe atmospheric layers, not a surface scene.
+
+**Key facts and limits:** CrIS is a cross-track Fourier-transform infrared sounder on Suomi NPP and NOAA JPSS satellites. It measures many spectral channels; clouds can limit infrared sounding, so microwave sounders such as ATMS provide complementary observations.
 
 **Example data:** NOAA STAR’s [CrIS product page](https://www.star.nesdis.noaa.gov/jpss/CrIS.php) describes CrIS spectral observations and links to calibration and monitoring products.
 
 ### CERES
 
-The Clouds and the Earth’s Radiant Energy System (CERES) instruments measure broadband reflected shortwave and outgoing longwave radiation at the top of the atmosphere. Together with cloud observations, these data help scientists study Earth’s energy budget.
+**Used for:** Measuring Earth’s top-of-atmosphere energy budget, including reflected sunlight and outgoing thermal radiation.
+
+**Typical product:** Global or regional maps of shortwave and longwave radiative flux, commonly shown with a color scale and units of watts per square metre. They describe energy flow, not surface appearance; use the legend and distinguish reflected shortwave from outgoing longwave.
+
+**Key facts and limits:** CERES broadband radiometers fly on Terra, Aqua, Suomi NPP, and NOAA JPSS satellites and are combined with cloud and other observations to estimate radiative fluxes. Their broad spectral channels and footprints are suited to energy-budget patterns, not fine surface detail or narrow-band spectroscopy.
 
 **Example data:** NASA Langley’s [CERES data-products page](https://ceres.larc.nasa.gov/data/) describes the radiation-budget products and provides data ordering and visualization tools.
 
