@@ -1,8 +1,8 @@
 # Remote Sensing Study Guide
 
-A Science Olympiad study guide focused on **instrumentation**, **image interpretation**, **climate processes**, and **Earth’s energy balance**, with mission notes for the satellites and instruments listed below.
+This guide connects the satellites used in Science Olympiad Remote Sensing with the measurements they make. It covers instruments, image interpretation, climate processes, and Earth’s energy balance.
 
-For a broader review of remote-sensing fundamentals, radiation, orbits, image geometry, and satellite datasets, see the [Remote Sensing Study Guide](remote-sensing-study-guide.md).
+For a broader review of radiation, orbits, image geometry, and satellite datasets, see the [Remote Sensing Study Guide](remote-sensing-study-guide.md).
 
 > Event rules vary by season and division. Check the current Science Olympiad rules for the exact topics, permitted references, and event format. Some missions below produce profiles, spectra, or measurements rather than ordinary camera-like images.
 
@@ -28,30 +28,13 @@ For a broader review of remote-sensing fundamentals, radiation, orbits, image ge
 
 ### MODIS on Aqua
 
-MODIS is a passive multispectral radiometer with 36 spectral bands, spanning visible through thermal-infrared wavelengths. Aqua crosses the equator in the early afternoon on its descending orbit, complementing Terra’s morning observations.
-
-**Useful for:**
-
-- Cloud cover and cloud properties.
-- Aerosol and smoke distributions.
-- Active fires and burned-area context.
-- Vegetation greenness and seasonal change.
-- Snow and sea-ice extent.
-- Ocean color and chlorophyll estimates.
-- Land- and sea-surface temperature.
+MODIS is a passive multispectral radiometer with 36 bands spanning visible to thermal-infrared wavelengths. Aqua crosses the equator in the early afternoon on its descending orbit, complementing Terra’s morning observations. MODIS is used to track clouds, aerosols and smoke, active fires and burned-area context, vegetation, snow and sea ice, ocean color and chlorophyll, and land- and sea-surface temperature.
 
 MODIS is valued for broad coverage and frequent repeat observations. Its pixels are generally coarser than Landsat or ASTER, so it is strong for regional-to-global patterns rather than detailed individual objects.
 
 ### CALIPSO
 
-CALIPSO (Cloud-Aerosol Lidar and Infrared Pathfinder Satellite Observations) carried CALIOP, an active lidar that sends laser pulses and measures backscattered light. Its narrow track gives a vertical profile rather than a wide, ordinary surface image. CALIPSO also carried a wide-field camera and an infrared imaging radiometer. The mission flew in formation with other A-Train satellites; its science mission concluded in 2023.
-
-**Useful for:**
-
-- Height and layering of clouds and aerosols.
-- Distinguishing some aerosol and cloud layers.
-- Studying how aerosols and clouds affect radiation.
-- Examining thin cirrus and elevated smoke or dust layers.
+CALIPSO (Cloud-Aerosol Lidar and Infrared Pathfinder Satellite Observations) carried CALIOP, an active lidar that sends laser pulses and measures backscattered light. Its narrow track produces a vertical profile rather than a broad surface image, making it useful for finding cloud and aerosol heights, distinguishing some layers, studying thin cirrus or elevated smoke and dust, and examining how clouds and aerosols affect radiation. CALIPSO also carried a wide-field camera and an infrared imaging radiometer. The mission flew in formation with other A-Train satellites; its science mission concluded in 2023.
 
 **Key limitation:** A lidar profile samples a narrow ground track; it does not provide the broad swath of a conventional imager.
 
@@ -59,28 +42,13 @@ CALIPSO (Cloud-Aerosol Lidar and Infrared Pathfinder Satellite Observations) car
 
 CloudSat’s Cloud Profiling Radar (CPR) is an active 94-GHz radar that observes the vertical structure of clouds and precipitation. It was designed to complement CALIPSO’s lidar: radar is especially sensitive to larger cloud particles and precipitation, while lidar can detect thin clouds and smaller particles. CloudSat’s primary mission ended in 2023.
 
-**Useful for:**
-
-- Cloud-layer height and vertical structure.
-- Cloud water and ice structure.
-- Precipitation profiles and how precipitation develops within clouds.
-- Comparing cloud structure with lidar and other A-Train observations.
-
-**Key limitation:** It observes a narrow track and some heavy precipitation can attenuate the radar signal.
+CloudSat is especially useful for measuring cloud-layer height, cloud water and ice, and precipitation profiles, and for comparing radar observations with CALIPSO lidar and other A-Train data. It observes a narrow track, and heavy precipitation can attenuate its radar signal.
 
 ### GOES
 
 GOES satellites remain above approximately the same longitude, providing frequent views of the same broad region. On GOES-R series satellites, the Advanced Baseline Imager (ABI) measures multiple visible, near-infrared, and infrared bands; the Geostationary Lightning Mapper (GLM) detects lightning flashes.
 
-**Useful for:**
-
-- Tracking cloud motion and rapidly developing thunderstorms.
-- Monitoring hurricanes, fronts, fog, and severe weather.
-- Estimating cloud-top temperature and water vapor.
-- Detecting fires and volcanic ash.
-- Monitoring lightning continuously over a broad region.
-
-**Tradeoffs:** High temporal frequency and broad regional coverage, but lower spatial detail than many low-Earth-orbit land imagers. Geostationary views are less useful at high latitudes.
+GOES is well suited to tracking cloud motion, rapidly developing thunderstorms, hurricanes, fronts, fog, and severe weather. Its instruments also estimate cloud-top temperature and water vapor, detect fires and volcanic ash, and monitor lightning across a broad region. The tradeoff is frequent coverage at coarser spatial detail than many low-Earth-orbit land imagers; geostationary views are also less useful at high latitudes.
 
 ### Suomi NPP
 
@@ -101,26 +69,13 @@ The Global Precipitation Measurement (GPM) mission uses a constellation of partn
 - **GPM Microwave Imager (GMI):** Passive microwave observations of precipitation and related conditions.
 - **Dual-frequency Precipitation Radar (DPR):** Active radar observations at Ku and Ka frequencies, providing three-dimensional information about precipitation structure.
 
-**Useful for:**
-
-- Mapping rain and snow over much of the globe.
-- Measuring precipitation intensity and storm structure.
-- Observing precipitation over oceans, where ground radar coverage is limited.
-- Tracking tropical cyclones and other precipitation systems.
-
-GPM combines measurements from multiple satellites into frequent global precipitation estimates. Microwave instruments can observe through many clouds, but retrievals still involve uncertainty and depend on assumptions about precipitation particles.
+GPM maps rain and snow over much of the globe, measures precipitation intensity and storm structure, and observes over oceans where ground-radar coverage is limited. It combines measurements from multiple satellites into frequent global estimates, including observations of tropical cyclones and other precipitation systems. Microwave instruments can see through many clouds, but the resulting estimates still depend on assumptions about precipitation particles.
 
 ### OCO-2
 
 The Orbiting Carbon Observatory-2 measures reflected sunlight in narrow spectral regions sensitive to carbon dioxide and molecular oxygen. It estimates the average carbon dioxide amount in a column of atmosphere above each observation; it is not a direct camera image of emissions at the surface.
 
-**Useful for:**
-
-- Mapping regional and global atmospheric CO₂ patterns.
-- Studying seasonal uptake and release by land and ocean carbon sinks.
-- Comparing atmospheric CO₂ with surface flux models and other measurements.
-
-**Key limitation:** Clouds, aerosols, surface reflectance, and retrieval uncertainty can prevent or complicate measurements. OCO-2 observes atmospheric concentration, not emissions directly.
+OCO-2 helps map regional and global atmospheric CO₂ patterns, track seasonal uptake and release by land and ocean carbon sinks, and compare column measurements with surface-flux models and other observations. Clouds, aerosols, surface reflectance, and retrieval uncertainty can complicate or prevent measurements. OCO-2 measures atmospheric concentration, not emissions directly.
 
 ### Aura
 
@@ -137,68 +92,31 @@ Aura observations help study ozone depletion, air pollution, volcanic gases, and
 
 The Plankton, Aerosol, Cloud, ocean Ecosystem (PACE) mission observes ocean color and atmospheric particles. Its primary instrument is OCI, supported by polarimeters SPEXone and HARP2.
 
-**Useful for:**
-
-- Ocean color and phytoplankton pigments.
-- Phytoplankton groups and ocean ecosystem changes.
-- Aerosol type and properties.
-- Clouds and interactions among aerosols, clouds, and ocean ecosystems.
-
-PACE’s hyperspectral ocean observations measure many narrow wavelength bands. Ocean-color measurements are sensitive to atmospheric correction because the ocean signal is relatively small compared with light scattered by the atmosphere.
+PACE observes ocean color and phytoplankton pigments and groups, changes in ocean ecosystems, aerosol types and properties, and interactions among aerosols, clouds, and ocean ecosystems. Its hyperspectral observations cover many narrow wavelength bands. Atmospheric correction matters because the ocean signal is relatively small compared with light scattered by the atmosphere.
 
 ### TROPOMI on Sentinel-5P
 
 TROPOMI (TROPOspheric Monitoring Instrument) is an imaging spectrometer on Sentinel-5P. It measures reflected sunlight and some atmospheric radiation in ultraviolet, visible, near-infrared, and shortwave-infrared bands.
 
-**Useful for mapping:**
-
-- Nitrogen dioxide (NO₂), often associated with combustion and urban pollution.
-- Sulfur dioxide (SO₂), including volcanic plumes.
-- Carbon monoxide (CO).
-- Methane (CH₄).
-- Ozone (O₃).
-- Aerosols and cloud properties.
-
-TROPOMI provides wide-swath maps with fine spatial sampling for a satellite atmospheric instrument. A mapped concentration or enhancement is not automatically a direct measurement of the emission source; wind, clouds, background concentration, and retrieval quality matter.
+TROPOMI maps nitrogen dioxide (NO₂), often associated with combustion and urban pollution; sulfur dioxide (SO₂), including volcanic plumes; carbon monoxide (CO); methane (CH₄); ozone (O₃); aerosols; and cloud properties. It combines a wide swath with fine spatial sampling for an atmospheric instrument. A mapped concentration or enhancement is not a direct measurement of its emission source: wind, clouds, background concentration, and retrieval quality all matter.
 
 ### ASTER on Terra
 
 ASTER (Advanced Spaceborne Thermal Emission and Reflection Radiometer) is an instrument on Terra. It has visible/near-infrared, shortwave-infrared, and thermal-infrared subsystems, and it can acquire stereo imagery for elevation data.
 
-**Useful for:**
-
-- Land cover and vegetation.
-- Surface temperature and thermal anomalies.
-- Volcanoes and geothermal activity.
-- Mineral and geological mapping.
-- Glaciers, snow, and elevation models.
-
-ASTER offers more detailed targeted observations than global, coarse-resolution instruments such as MODIS, but it does not provide the same frequent, full-global coverage.
+ASTER is used to map land cover and vegetation, surface temperature and thermal anomalies, volcanoes and geothermal activity, minerals and geology, and glaciers, snow, and elevation. Its targeted observations provide more detail than global, coarse-resolution instruments such as MODIS, but not the same frequent, full-global coverage.
 
 ### ECOSTRESS
 
 ECOSTRESS (Ecosystem Spaceborne Thermal Radiometer Experiment on Space Station) is mounted on the International Space Station. It measures thermal infrared radiation and estimates land-surface temperature and evapotranspiration-related plant water stress. Because the ISS orbit is not sun-synchronous, ECOSTRESS can observe the same location at different local times on different passes.
 
-**Useful for:**
-
-- Detecting plant water stress and heat stress.
-- Comparing daytime heating and cooling patterns.
-- Studying urban heat and agricultural water use.
-- Examining ecosystem response to drought and heat waves.
-
-ECOSTRESS measures surface temperature; it does not directly measure the temperature of the air or the exact water use of every plant. Its changing observation time is useful for studying daily patterns but requires care when comparing images.
+ECOSTRESS can reveal plant water and heat stress, daytime heating and cooling patterns, urban heat, agricultural water use, and ecosystem responses to drought and heat waves. It measures surface temperature, not air temperature or the exact water use of each plant. Its changing observation times help researchers study daily patterns, but images taken at different times need careful comparison.
 
 ### CrIS
 
 CrIS (Cross-track Infrared Sounder) is a Fourier transform spectrometer flown on Suomi NPP and NOAA JPSS satellites. It measures infrared spectra in many channels. Retrieval algorithms use these spectra to estimate vertical profiles of atmospheric temperature, water vapor, and selected trace gases.
 
-**Useful for:**
-
-- Weather forecasting and atmospheric sounding.
-- Temperature and humidity profiles through the atmosphere.
-- Monitoring some trace gases and atmospheric variability.
-
-CrIS data are primarily spectral measurements and retrieved profiles, not ordinary visible-light photographs. Clouds can limit some infrared sounding information, so microwave sounders such as ATMS provide complementary observations.
+CrIS supports weather forecasting and atmospheric sounding by providing temperature and humidity profiles and measurements of some trace gases and atmospheric variability. Its data are spectra and retrieved profiles, not ordinary visible-light photographs. Clouds can limit infrared sounding, so microwave sounders such as ATMS provide complementary observations.
 
 ## 2. Image Interpretation
 
@@ -348,14 +266,9 @@ Surface temperature is not the same as air temperature. A surface can heat rapid
 9. What can TROPOMI observe that an ordinary visible-light camera cannot directly identify?
 10. Which missions provide broad global coverage, and which use narrow tracks or targeted observations?
 
-## Study strategy
+## How to prepare
 
-- Learn each mission’s **orbit, instrument type, measured variable, spatial coverage, and main application**.
-- Distinguish a conventional image from a profile, spectrum, or derived map.
-- Read legends, units, dates, scales, and color assignments before interpreting data.
-- Explain what a sensor measures directly and what is calculated from that measurement.
-- Mention resolution, clouds, viewing time, retrieval assumptions, and uncertainty when relevant.
-- Check the current Science Olympiad event rules and permitted resources.
+For each mission, learn its **orbit, instrument, measured variable, coverage, and main application**. When you interpret a dataset, first check its legend, units, date, scale, and color assignments. Be ready to distinguish a conventional image from a profile, spectrum, or derived map, and to explain what the sensor measures directly versus what a retrieval calculates. Note resolution, clouds, viewing time, assumptions, and uncertainty when they matter. Check the current Science Olympiad rules for the event scope and permitted resources.
 
 ## Starting points for further study
 

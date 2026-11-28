@@ -1,10 +1,10 @@
 # Remote Sensing Study Guide
 
-*A competition-focused review of sensors, radiation, orbits, image geometry, and satellite datasets. Use this alongside the current event rules and any official reference tables; instrument details and permitted resources can vary by year/division.*
+Use this guide to connect what a sensor measures with what you can infer from its data. It covers sensors, radiation, orbits, image geometry, and satellite datasets. Check the current event rules and official reference tables too; topics and permitted resources can vary by year and division.
 
 ## 1. Start with the big picture
 
-**Remote sensing** measures properties of Earth from a distance by detecting electromagnetic radiation or changes in gravity. To interpret a measurement, ask:
+**Remote sensing** measures properties of Earth from a distance by detecting electromagnetic radiation or changes in gravity. When you look at a measurement, start with four questions:
 
 1. **What is being measured?** Reflected sunlight, thermal emission, returned radar/laser energy, or gravity-related motion?
 2. **What can the signal see through?** Clouds, smoke, vegetation, or the ocean surface?
@@ -143,14 +143,14 @@ $$T^2=\frac{4\pi^2}{GM}a^3$$
 - **“How much energy leaves Earth?”** CERES broadband radiometers.
 - **“Is vegetation water-stressed?”** ECOSTRESS thermal measurements can reveal surface-temperature/evapotranspiration patterns; interpretation needs weather and land-cover context.
 
-## 8. A reliable dataset-interpretation routine
+## 8. How to read a satellite dataset
 
-1. **Read metadata first:** platform, instrument, acquisition time, units, spatial resolution, band names, color scale, and whether values are raw measurements or retrieved products.
-2. **Identify the signal:** visible reflectance, thermal brightness temperature, microwave brightness temperature/backscatter, lidar/radar profile, gravity anomaly, or a derived index.
-3. **Check observation conditions:** daylight, clouds, smoke, viewing angle, season, surface type, and sensor footprint.
-4. **Read axes and scale:** distinguish a color-enhanced image from numerical values; check whether the scale is linear, logarithmic, anomaly-based, or clipped.
-5. **Compare like with like:** align times, units, footprints, and reference baselines before comparing sensors or locations.
-6. **State evidence and limits:** describe the pattern, support it with values/locations, then name a plausible limitation. Correlation in a map is not proof of cause.
+1. **Start with the metadata:** check the platform, instrument, acquisition time, units, spatial resolution, band names, color scale, and whether the values are measurements or retrieved products.
+2. **Work out what the signal represents:** visible reflectance, thermal brightness temperature, microwave brightness temperature or backscatter, a lidar/radar profile, a gravity anomaly, or a derived index.
+3. **Check the viewing conditions:** note daylight, clouds, smoke, viewing angle, season, surface type, and sensor footprint.
+4. **Read the scale carefully:** a color-enhanced image is not the same as a set of numerical values. Check whether the scale is linear, logarithmic, anomaly-based, or clipped.
+5. **Make fair comparisons:** align times, units, footprints, and reference baselines before comparing sensors or locations.
+6. **Describe both the pattern and its limits:** support your interpretation with values or locations, then mention a plausible limitation. A pattern on a map does not prove its cause.
 
 **Common traps:** confusing brightness temperature with surface temperature; reading a radar/lidar profile as a 2D surface image; assuming a dark pixel means no signal; treating a retrieval as a direct measurement; comparing different seasons or color scales; and assuming a satellite sees through all clouds.
 
@@ -183,7 +183,7 @@ Try these before checking the key. Keep units consistent and show the setup.
 - **Spatial / spectral / temporal / radiometric** are four different kinds of resolution.
 - **Altimetry = height; Doppler = radial motion; gravimetry = mass change; spectroscopy = composition.**
 
-## Sources to pair with this guide
+## Sources to check alongside this guide
 
 - [Science Olympiad Remote Sensing event guide](https://www.scio.ly/guides/remote-sensing)
 - [Science Olympiad Remote Sensing Wiki](https://scioly.org/wiki/Remote_Sensing)
