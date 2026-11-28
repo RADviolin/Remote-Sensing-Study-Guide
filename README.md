@@ -2,6 +2,8 @@
 
 A Science Olympiad study guide focused on **instrumentation**, **image interpretation**, **climate processes**, and **Earth’s energy balance**, with mission notes for the satellites and instruments listed below.
 
+For a broader review of remote-sensing fundamentals, radiation, orbits, image geometry, and satellite datasets, see the [Remote Sensing Study Guide](remote-sensing-study-guide.md).
+
 > Event rules vary by season and division. Check the current Science Olympiad rules for the exact topics, permitted references, and event format. Some missions below produce profiles, spectra, or measurements rather than ordinary camera-like images.
 
 ## 1. Instrumentation and satellite missions
