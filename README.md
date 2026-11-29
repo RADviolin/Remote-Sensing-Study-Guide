@@ -13,11 +13,12 @@ Print in portrait orientation and keep the image captions with their examples. I
 1. [Remote sensing foundations](#1-remote-sensing-foundations)
 2. [Mission reference](#2-mission-reference)
 3. [Reading satellite data](#3-reading-satellite-data)
-4. [Climate processes](#4-climate-processes)
-5. [Earth's energy balance](#5-earths-energy-balance)
-6. [Practice and answer key](#6-practice-and-answer-key)
-7. [Formula sheet and quick recall](#7-formula-sheet-and-quick-recall)
-8. [Competition preparation and sources](#8-competition-preparation-and-sources)
+4. [Identify the satellite or instrument](#4-identify-the-satellite-or-instrument)
+5. [Climate processes](#5-climate-processes)
+6. [Earth's energy balance](#6-earths-energy-balance)
+7. [Practice and answer key](#7-practice-and-answer-key)
+8. [Formula sheet and quick recall](#8-formula-sheet-and-quick-recall)
+9. [Competition preparation and sources](#9-competition-preparation-and-sources)
 
 <div style="break-before: page; page-break-before: always;"></div>
 
@@ -442,7 +443,84 @@ For comparisons over time:
 
 <div style="break-before: page; page-break-before: always;"></div>
 
-## 4. Climate processes
+## 4. Identify the satellite or instrument
+
+Use the axes, legend, units, acquisition time, footprint, and product name before following the branches. Color alone is not enough: a false-color image, a retrieved map, and an instrument profile can look very different while using similar palettes. The result is a likely match, not proof; platforms and instruments can overlap.
+
+```mermaid
+flowchart TD
+    A["Start: inspect metadata, axes, units, legend, and footprint"] --> B{"What physical signal or product is shown?"}
+    B -->|Visible / NIR / SWIR image| C{"What coverage or target stands out?"}
+    B -->|Thermal-infrared image| D{"Regional weather or land surface?"}
+    B -->|Microwave / radar / lidar| E{"What is measured?"}
+    B -->|Spectrum or atmospheric profile| F{"What quantity is retrieved?"}
+    B -->|Gravity / mass anomaly| GR["GRACE / GRACE-FO<br/>broad changes in water, ice, or ocean mass"]
+    B -->|Sea-surface height along track| JS["Jason series / Sentinel-6<br/>radar altimetry"]
+    B -->|Top-of-atmosphere energy flux| CE["CERES<br/>broadband shortwave / longwave radiation"]
+    B -->|Hyperspectral ocean color / polarization| PA["PACE<br/>OCI ocean color; SPEXone / HARP2 polarimetry"]
+
+    C -->|Frequent fixed regional view; storm motion| GO["GOES / ABI<br/>geostationary weather imagery"]
+    C -->|Broad polar-orbit swath; regional-to-global pattern| P{"Day/night lights or many land/ocean bands?"}
+    C -->|NIR / SWIR vegetation, snow, or burn-scar product| L{"Broad repeat swath or targeted detail?"}
+    P -->|Day/night lights; newer operational polar imagery| VI["VIIRS<br/>Suomi NPP / NOAA-20 / NOAA-21"]
+    P -->|Broad multispectral land, ocean, cloud products| MO["MODIS<br/>Aqua / Terra"]
+    L -->|Broad repeat swath| P
+    L -->|Targeted higher-detail land scene| AS
+    C -->|Targeted high-detail land, geology, stereo| AS["ASTER / Terra<br/>VNIR, SWIR, thermal IR, stereo elevation"]
+    C -->|Fine-scale land-surface heat / changing local time| EC["ECOSTRESS / ISS<br/>thermal land observations"]
+    C -->|Ocean color; phytoplankton or aerosols| PA
+
+    D -->|Rapid cloud-top / storm changes over fixed region| GO
+    D -->|Broad polar swath; global land/sea temperature| T{"Which platform or product clues?"}
+    T -->|VIIRS day-night or operational weather products| VI
+    T -->|MODIS multispectral land/ocean product| MO
+    D -->|Detailed targeted land thermal scene| AS
+    D -->|Land temperature near 70 m; varying local overpass time| EC
+
+    E -->|Laser backscatter; thin cloud/aerosol height profile| CA["CALIPSO / CALIOP<br/>lidar curtain"]
+    E -->|94-GHz cloud radar reflectivity curtain| CS["CloudSat / CPR<br/>cloud and precipitation profile"]
+    E -->|Rain / snow rate or 3D precipitation structure| GP["GPM / GMI + DPR<br/>microwave estimates and radar profiles"]
+    E -->|Along-track sea-surface range / height| JS
+    E -->|Radial target motion from Doppler shift| OT["Other Doppler radar product<br/>identify instrument from metadata; not a unique satellite image"]
+
+    F -->|CO2 column, XCO2, narrow absorption bands| O2["OCO-2<br/>column-average CO2 retrieval"]
+    F -->|NO2, SO2, CH4, CO, ozone maps; UV to SWIR| TR["TROPOMI / Sentinel-5P<br/>trace-gas column maps"]
+    F -->|Ozone / chemistry; OMI map or limb profile| AU["Aura<br/>OMI / MLS (TES historical)"]
+    F -->|Temperature / water-vapor vertical sounding; IR spectra| CR["CrIS<br/>retrieved atmospheric profiles"]
+    F -->|Ocean reflectance spectra / chlorophyll or particle properties| PA
+    F -->|Broad reflected sunlight / outgoing thermal flux| CE
+```
+
+### Quick branch checks
+
+- **A curtain with height on one axis:** lidar backscatter points to CALIPSO/CALIOP; cloud radar reflectivity points to CloudSat/CPR; a precipitation radar cross-section points to GPM/DPR.
+- **A wide, fast-changing weather loop:** usually GOES/ABI. A polar-orbiting swath is more likely MODIS or VIIRS; compare acquisition time, band/product name, and day/night-light clues.
+- **A color map is not automatically an optical image:** CO₂/trace-gas, ocean-color, gravity, sea-height, temperature, and radiation maps are retrieved or derived products. Read the quantity and units.
+- **A high-detail land scene:** ASTER is a multispectral/stereo/thermal candidate; ECOSTRESS is thermal surface temperature with variable local observation time. Landsat or other non-listed missions may also resemble these products.
+- **Several sensors can contribute to one graphic:** inspect credits and captions. A composite can overlay GOES clouds on MODIS land color, or combine a radar curtain with an imager scene.
+
+### Mission matches at a glance
+
+| Image or data clue | First mission to consider | Also check |
+|---|---|---|
+| Broad polar optical/IR swath | MODIS or VIIRS | Band names, local overpass, day/night lights |
+| Frequent regional weather sequence | GOES / ABI | Geostationary view, visible vs. infrared channel |
+| Lidar cloud/aerosol curtain | CALIPSO / CALIOP | Backscatter legend and narrow ground track |
+| Cloud radar curtain | CloudSat / CPR | Radar reflectivity and altitude axis |
+| Precipitation map or vertical rain profile | GPM / GMI + DPR | Microwave/radar product and precipitation units |
+| Sea-surface height track/map | Jason series / Sentinel-6 | Altimetry anomaly/height units |
+| Broad gravity-derived mass map | GRACE / GRACE-FO | Equivalent water height, time averaging |
+| CO₂ column map | OCO-2 | $X\mathrm{CO}_2$, retrieval quality |
+| Trace-gas column map | TROPOMI or Aura/OMI | Species, spectral range, platform |
+| Atmospheric chemistry or limb profile | Aura / MLS; CrIS for temperature/moisture sounding | Vertical axis and measured/retrieved variable |
+| Hyperspectral ocean color / polarimetry | PACE | OCI vs. SPEXone/HARP2 product |
+| Targeted land / geology scene | ASTER | VNIR/SWIR/thermal bands; stereo elevation |
+| Fine-resolution land temperature | ECOSTRESS | ISS pass time and surface-temperature legend |
+| Top-of-atmosphere radiation flux | CERES | Shortwave vs. longwave and W/m² |
+
+<div style="break-before: page; page-break-before: always;"></div>
+
+## 5. Climate processes
 
 ### Clouds and aerosols
 
@@ -484,7 +562,7 @@ PACE and MODIS measure ocean color and can estimate phytoplankton-related proper
 
 <div style="break-before: page; page-break-before: always;"></div>
 
-## 5. Earth's energy balance
+## 6. Earth's energy balance
 
 ### Shortwave and longwave radiation
 
@@ -534,7 +612,7 @@ Surface temperature is not the same as air temperature. A surface can heat rapid
 
 <div style="break-before: page; page-break-before: always;"></div>
 
-## 6. Practice and answer key
+## 7. Practice and answer key
 
 ### Mission and interpretation questions
 
@@ -571,7 +649,7 @@ Keep units consistent and show your setup.
 
 <div style="break-before: page; page-break-before: always;"></div>
 
-## 7. Formula sheet and quick recall
+## 8. Formula sheet and quick recall
 
 ### Formula quick reference
 
@@ -596,7 +674,7 @@ Use Kelvin for temperature in radiation equations, radians for angular footprint
 
 <div style="break-before: page; page-break-before: always;"></div>
 
-## 8. Competition preparation and sources
+## 9. Competition preparation and sources
 
 ### How to prepare
 
