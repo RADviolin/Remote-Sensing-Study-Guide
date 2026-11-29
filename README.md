@@ -19,6 +19,8 @@ Print in portrait orientation and keep the image captions with their examples. I
 7. [Formula sheet and quick recall](#7-formula-sheet-and-quick-recall)
 8. [Competition preparation and sources](#8-competition-preparation-and-sources)
 
+<div style="break-before: page; page-break-before: always;"></div>
+
 ## 1. Remote sensing foundations
 
 **Remote sensing** measures Earth from a distance using electromagnetic radiation or changes in gravity. When you interpret a dataset, ask what signal was measured, what it can pass through, how it was sampled, and whether the displayed value is a direct measurement or a retrieved estimate.
@@ -31,17 +33,26 @@ Print in portrait orientation and keep the image captions with their examples. I
 
 “Active” does not automatically mean “sees through clouds”: microwave radar often penetrates clouds, while visible/NIR lidar does not.
 
+| Comparison | Passive | Active |
+|---|---|---|
+| Energy source | Sunlight reflected by Earth, or energy naturally emitted by Earth/atmosphere | Sensor transmits a pulse or signal, then measures its return |
+| Common examples | Optical/IR imagers, radiometers, OCO-2 | Radar, lidar, laser/radar altimeters |
+| Useful advantage | Can observe broad swaths and many spectral bands | Works day or night; return timing/strength can reveal range or vertical structure |
+| Main caution | Reflected sunlight needs daylight; clouds obscure many surface observations | Penetration depends on wavelength and target; lidar is strongly attenuated by clouds |
+
 ### What different instruments measure
 
-- **Optical/IR imager:** Makes 2D images in visible, near-infrared (NIR), shortwave-infrared (SWIR), or thermal-infrared bands. Used for land cover, clouds, fires, and surface temperature.
-- **Radiometer:** Measures radiance in one or more bands; it may image or make point/profile measurements. Used for radiation budgets, temperature, and ocean/atmosphere observations.
-- **Lidar:** Sends a laser pulse and measures return time and strength. Used for elevation, aerosols, cloud layers, and vegetation structure.
-- **Radar altimeter:** Measures microwave pulse travel time, usually looking nadir. Used for sea-surface height, wave height, and ice/surface elevation.
-- **Precipitation radar:** Measures microwave backscatter through a vertical column to show rain/snow structure and estimate precipitation rate.
-- **Doppler radar:** Uses frequency/phase shifts in the return to measure radial motion. Full wind direction and speed require geometry or additional measurements.
-- **Space gravimetry:** Tracks changes in satellite motion or satellite-to-satellite distance to estimate changes in water, ice, and ocean mass, as with GRACE/GRACE-FO.
+| Instrument | Signal and typical product | Best fit / caution |
+|---|---|---|
+| Optical/IR imager | Reflected or emitted radiance; 2D band images | Land cover, clouds, fires, temperature; visible views need daylight |
+| Radiometer | Radiance in one or more bands; image or profile | Temperature and radiation; broadband flux is not a narrow-band spectrum |
+| Lidar | Transmitted laser return; narrow vertical backscatter profile | Cloud/aerosol height and fine vertical structure; clouds attenuate the beam |
+| Precipitation radar | Microwave echo; vertical reflectivity profile | Rain/snow structure; heavy precipitation can weaken the return |
+| Radar altimeter | Microwave pulse travel time; along-track range/height | Sea level and waves; it samples a narrow track, not a full image swath |
+| Doppler radar | Frequency/phase shift; radial velocity | Motion toward/away from sensor; alone it does not give full wind direction/speed |
+| Space gravimetry | Changes in satellite motion or separation; broad mass-anomaly map | Ice, groundwater, and ocean mass; processed maps are coarse, not direct photographs |
 
-A **radiance** is energy arriving from a direction per area, solid angle, and wavelength interval. It is not automatically surface reflectance or temperature. Many geophysical products are retrieved from calibrated measurements using physical models and corrections.
+**Radiance** is energy arriving from a direction per area, solid angle, and wavelength interval. It is not automatically surface reflectance or temperature. Many geophysical products are retrieved from calibrated measurements using physical models and corrections.
 
 ### Radiation and spectral fingerprints
 
@@ -52,6 +63,14 @@ Radiation may be **reflected**, **transmitted**, **absorbed**, or **emitted**; t
 - **Rayleigh scattering** occurs for particles much smaller than the wavelength and is approximately proportional to $1/\lambda^4$. Short blue wavelengths scatter more strongly than red.
 - **Mie scattering** occurs for particles comparable in size to the wavelength, such as aerosols and haze; it often scatters strongly forward and depends less on wavelength.
 - **Non-selective scattering** occurs for particles much larger than visible wavelengths, such as cloud droplets, and scatters visible colors more similarly.
+
+| Band region | Typical signal/use | Important limitation |
+|---|---|---|
+| Visible | Reflected sunlight; clouds, land, water color | Needs daylight; cloud cover can hide the surface |
+| Near-infrared (NIR) | Vegetation structure and land/water contrast | Strongly affected by clouds and atmospheric correction |
+| Shortwave infrared (SWIR) | Moisture, burn scars, snow/ice discrimination | Water absorbs strongly; not all sensors have SWIR |
+| Thermal infrared | Emitted radiation; surface/cloud-top temperature | Cloud and atmosphere intervene; brightness temperature may differ from surface temperature |
+| Microwave | Emission or radar return; precipitation, surface roughness/moisture | Coarser footprints are common; response depends on wavelength, polarization, and surface |
 
 Surface and atmospheric spectra also help identify what a sensor sees:
 
@@ -88,15 +107,15 @@ Kepler’s laws describe orbital motion: orbits are ellipses with the system’s
 
 $$T^2=\frac{4\pi^2}{GM}a^3$$
 
-- **LEO (low Earth orbit):** Roughly 160–2,000 km altitude, with about 90–120 minutes per orbit. High spatial detail; polar and sun-synchronous satellites commonly operate here.
-- **MEO (medium Earth orbit):** Between LEO and geosynchronous altitude; used for navigation and some Earth-observation missions.
-- **Geosynchronous:** Orbital period matches a sidereal day (about 23 h 56 min), allowing repeated views of the same broad region.
-- **Geostationary:** Circular, equatorial geosynchronous orbit about 35,786 km above Earth; appears fixed over one longitude and supports frequent weather images, with coarser ground sampling than nearby LEO instruments.
-- **Polar/near-polar:** Passes over or near both poles as Earth rotates beneath it, building global coverage over time.
-- **Sun-synchronous:** Near-polar LEO with precession that keeps local solar crossing time nearly constant, giving comparable illumination on repeat observations.
-- **Highly elliptical (HEO):** Eccentric orbit with large altitude changes; it often lingers near apogee and can provide long dwell over high-latitude regions.
+| Orbit | Coverage and timing | Typical trade-off |
+|---|---|---|
+| Low Earth orbit (LEO) | Roughly 160–2,000 km; about 90–120 minutes per orbit; local revisit varies by swath/track | Higher spatial detail; not continuous over one location |
+| Polar / sun-synchronous LEO | Near-global coverage over repeat passes; sun-synchronous crossing keeps local solar time similar | Comparable illumination; a location is sampled less often than by geostationary sensors |
+| Geostationary (GEO) | Equatorial orbit about 35,786 km; stays over nearly the same longitude | Frequent regional views; larger footprints and poorer views at high latitudes |
+| Medium Earth orbit (MEO) | Between LEO and geosynchronous altitude | Common for navigation and some Earth-observation missions |
+| Highly elliptical orbit (HEO) | Large altitude changes; can linger near apogee | Long dwell over high latitudes in some designs; changing range and view geometry |
 
-Do not confuse **geosynchronous** (period matches Earth’s rotation) with **geostationary** (also equatorial and nearly circular). Revisit time depends on orbit, swath width, latitude, and off-nadir pointing; it is not necessarily equal to orbital period.
+**Geosynchronous** means the orbital period matches a sidereal day (about 23 h 56 min); **geostationary** is also circular and equatorial, so it appears fixed. Revisit time depends on orbit, swath width, latitude, and off-nadir pointing; it is not necessarily equal to orbital period.
 
 ### Image geometry and the four resolutions
 
@@ -106,12 +125,16 @@ Do not confuse **geosynchronous** (period matches Earth’s rotation) with **geo
 - **FOV / swath:** total viewing angle / ground width covered across-track.
 - **Frame rate and line rate:** how quickly frames or scan lines are collected; adequate rate and overlap help avoid gaps along track.
 
-- **Spatial resolution:** Smallest ground detail sampled or resolved. Finer pixels usually mean a narrower swath or more data.
-- **Spectral resolution:** Number and width of wavelength bands. More or narrower bands can separate materials, but may have less signal per band.
-- **Temporal resolution:** How often the same place is observed. Geostationary satellites provide frequent regional views; polar LEO satellites provide global coverage but less-frequent local views.
-- **Radiometric resolution:** Sensitivity to signal differences, often related to bit depth and noise. More quantization levels can represent finer intensity differences but do not alone guarantee better data.
+| Resolution | What it describes | How to compare |
+|---|---|---|
+| Spatial | Ground detail sampled/resolved | Finer pixels may mean narrower swath or more data |
+| Spectral | Number and width of wavelength bands | More/narrower bands can separate materials, but may have less signal per band |
+| Temporal | How often a place is observed | GEO offers frequent regional views; polar LEO offers global coverage with less-frequent local views |
+| Radiometric | Sensitivity to signal differences, related to bit depth/noise | More quantization levels alone do not guarantee better data |
 
 Larger altitude increases ground footprint for the same angular IFOV; a larger aperture improves ideal diffraction-limited angular resolution. Off-nadir views stretch footprints and add atmospheric path length.
+
+<div style="break-before: page; page-break-before: always;"></div>
 
 ## 2. Mission reference
 
@@ -121,6 +144,8 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 - **Clouds and precipitation:** [CALIPSO](#calipso); [CloudSat](#cloudsat); [GPM](#gpm).
 - **Atmospheric composition, profiles, and ocean color:** [OCO-2](#oco-2); [Aura](#aura); [TROPOMI/Sentinel-5P](#tropomi-on-sentinel-5p); [PACE](#pace); [CrIS](#cris).
 - **Ocean height, mass change, and radiation budget:** [Jason/Sentinel-6](#jason-series-and-sentinel-6); [GRACE/GRACE-FO](#grace-and-grace-fo); [CERES](#ceres).
+
+<div style="break-before: page; page-break-before: always;"></div>
 
 ### MODIS on Aqua
 
@@ -134,6 +159,8 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 
 *Hurricane Amanda in a MODIS image from Aqua. [NASA image record](https://images.nasa.gov/details/PIA18097). Credit: NASA/GSFC.*
 
+<div style="break-before: page; page-break-before: always;"></div>
+
 ### CALIPSO
 
 **Used for:** Locating cloud and aerosol layers by height, studying thin cirrus and elevated smoke or dust, and assessing how atmospheric layers affect radiation.
@@ -144,6 +171,8 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 
 **Example data:** NASA’s [CALIPSO mission and data-access page](https://science.nasa.gov/mission/calipso/) links to the LaRC Atmospheric Science Data Center, where CALIOP lidar profiles show cloud and aerosol layers.
 
+<div style="break-before: page; page-break-before: always;"></div>
+
 ### CloudSat
 
 **Used for:** Measuring cloud height and vertical structure, cloud water and ice, and precipitation profiles. Its radar complements CALIPSO lidar because the two instruments respond differently to cloud particles.
@@ -152,9 +181,15 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 
 **Key facts and limits:** CloudSat’s Cloud Profiling Radar operates at 94 GHz. The satellite flew in sun-synchronous orbit and was originally part of the A-Train. Radar is sensitive to larger cloud particles and precipitation, while lidar can reveal thinner clouds and smaller particles. The narrow sampling track and attenuation in heavy precipitation are important limits; its primary mission ended in 2023.
 
-<a href="https://images.nasa.gov/details/PIA21947"><img src="assets/satellite-gallery/cloudsat-irma-profile.jpg" alt="Data visualization of Hurricane Irma's three-dimensional structure based on CloudSat radar observations from September 6, 2017." width="320"></a>
+<a href="https://images.nasa.gov/details/PIA21947"><img src="assets/satellite-gallery/cloudsat-irma-profile.jpg" alt="Data visualization of Hurricane Irma's three-dimensional structure based on CloudSat radar observations from September 6, 2017." width="260"></a>
 
 *A visualization based on CloudSat radar observations shows Hurricane Irma’s vertical structure. [NASA image record](https://images.nasa.gov/details/PIA21947). Credit: NASA/JPL-Caltech/CIRA.*
+
+<a href="https://science.nasa.gov/photojournal/cloudsat-profiles-tropical-storm-andrea/"><img src="assets/satellite-gallery/cloudsat-andrea-profile.jpg" alt="CloudSat radar profile across Tropical Storm Andrea: an infrared scene with the satellite track above, and a vertical radar-reflectivity cross-section below." width="240"></a>
+
+*CloudSat’s Tropical Storm Andrea example pairs an infrared scene and ground track with the radar cross-section below it. Read the lower panel by height and along-track time; colors show radar reflectivity, not a surface image. [NASA Photojournal](https://science.nasa.gov/photojournal/cloudsat-profiles-tropical-storm-andrea/). Credit: NASA/JPL/Colorado State University/Naval Research Laboratory-Monterey.*
+
+<div style="break-before: page; page-break-before: always;"></div>
 
 ### GOES
 
@@ -168,6 +203,12 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 
 *GOES-16 ABI captured the Moon’s shadow crossing the United States during the 2017 eclipse. [NASA image record](https://images.nasa.gov/details/GSFC_20171208_Archive_e000007).*
 
+<a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e000884"><img src="assets/satellite-gallery/goes-winter-storm.jpg" alt="Combined GOES infrared cloud observations and MODIS true-color land/ocean imagery show weather systems over the United States on November 25, 2014." width="360"></a>
+
+*GOES infrared cloud observations composited over MODIS true-color land and ocean show two U.S. weather systems. This is a multi-sensor composite, not a single-channel GOES photograph. [NASA image record](https://images.nasa.gov/details/GSFC_20171208_Archive_e000884). Credit: NASA/NOAA GOES Project.*
+
+<div style="break-before: page; page-break-before: always;"></div>
+
 ### Suomi NPP
 
 **Used for:** Operational weather and environmental monitoring, including clouds, fires, vegetation, snow and sea ice, night lights, atmospheric temperature and moisture, ozone, and Earth’s radiation budget.
@@ -179,6 +220,8 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 <a href="https://images.nasa.gov/details/PIA18033"><img src="assets/satellite-gallery/viirs-suomi-earth.jpg" alt="Global Blue Marble composite made from VIIRS observations by Suomi NPP; it combines multiple images rather than showing one instant." width="320"></a>
 
 *A global Blue Marble composite made from Suomi NPP VIIRS observations—not one instantaneous view. [NASA image record](https://images.nasa.gov/details/PIA18033). Credit: NASA.*
+
+<div style="break-before: page; page-break-before: always;"></div>
 
 ### GPM
 
@@ -192,6 +235,8 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 
 *The GPM Microwave Imager observed an extratropical cyclone off Japan on March 10, 2014. [NASA GPM mission page](https://science.nasa.gov/mission/gpm/). Credit: NASA Goddard.*
 
+<div style="break-before: page; page-break-before: always;"></div>
+
 ### Jason series and Sentinel-6
 
 **Used for:** Measuring sea-surface height to monitor global sea-level change, ocean circulation, and significant wave height.
@@ -203,6 +248,8 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 <a href="https://images.nasa.gov/details/PIA07219"><img src="assets/satellite-gallery/jason-tsunami-height.jpg" alt="Sea-surface height measured by Jason radar altimetry two hours after the 2004 Sumatra earthquake." width="320"></a>
 
 *Jason altimetry mapped sea-surface height after the 2004 Sumatra earthquake. [NASA image record](https://images.nasa.gov/details/PIA07219). Credit: NASA/JPL/CNES/National Institute of Advanced Industrial Science and Technology, Japan.*
+
+<div style="break-before: page; page-break-before: always;"></div>
 
 ### GRACE and GRACE-FO
 
@@ -216,6 +263,8 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 
 *GRACE measurements show groundwater-storage trends across the United States from 2003–2012. [NASA image record](https://images.nasa.gov/details/PIA16840). Credit: NASA/JPL-Caltech/University of Texas Center for Space Research.*
 
+<div style="break-before: page; page-break-before: always;"></div>
+
 ### OCO-2
 
 **Used for:** Mapping atmospheric carbon dioxide and studying regional patterns and seasonal exchange between the atmosphere, land, and ocean carbon sinks.
@@ -227,6 +276,8 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 <a href="https://images.nasa.gov/details/PIA23781"><img src="assets/satellite-gallery/oco2-co2-map.jpg" alt="OCO-2 map of atmospheric carbon dioxide columns over Las Vegas on February 8, 2018." width="320"></a>
 
 *OCO-2 mapped atmospheric CO₂ columns over Las Vegas on February 8, 2018. [NASA image record](https://images.nasa.gov/details/PIA23781). Credit: NASA/JPL-Caltech/University of Utah.*
+
+<div style="break-before: page; page-break-before: always;"></div>
 
 ### Aura
 
@@ -240,6 +291,8 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 
 *OMI on Aura mapped Antarctic ozone on September 12, 2010. [NASA image record](https://images.nasa.gov/details/GSFC_20171208_Archive_e001962). Credit: NASA Earth Observatory/NASA Goddard.*
 
+<div style="break-before: page; page-break-before: always;"></div>
+
 ### PACE
 
 **Used for:** Characterizing ocean color, phytoplankton, changing marine ecosystems, aerosols, clouds, and interactions between ocean and atmosphere.
@@ -252,6 +305,8 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 
 *PACE’s Ocean Color Instrument captured a phytoplankton bloom near the Chatham Islands on November 6, 2025. [NASA PACE gallery entry](https://pace.oceansciences.org/gallery_more.htm?id=2329). Credit: NASA PACE.*
 
+<div style="break-before: page; page-break-before: always;"></div>
+
 ### TROPOMI on Sentinel-5P
 
 **Used for:** Mapping atmospheric ozone, nitrogen dioxide, sulfur dioxide, carbon monoxide, methane, aerosols, and cloud properties for air-quality, atmospheric-chemistry, and emission research.
@@ -261,6 +316,8 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 **Key facts and limits:** TROPOMI is a wide-swath imaging spectrometer on sun-synchronous Sentinel-5P, measuring ultraviolet through shortwave-infrared bands. Fine sampling gives detailed regional maps, but wind, clouds, background concentration, and retrieval quality affect interpretation.
 
 **Example imagery:** ESA’s [Sentinel-5P mission page](https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/copernicus/sentinel-5p) features TROPOMI observations, including maps of ozone and other trace gases. It is linked rather than copied here because reuse terms for an individual ESA image were not verified.
+
+<div style="break-before: page; page-break-before: always;"></div>
 
 ### ASTER on Terra
 
@@ -274,6 +331,8 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 
 *ASTER on Terra imaged burn damage from California’s Kincade Fire on November 3, 2019. [NASA image record](https://images.nasa.gov/details/PIA23426). Credit: NASA/JPL-Caltech.*
 
+<div style="break-before: page; page-break-before: always;"></div>
+
 ### ECOSTRESS
 
 **Used for:** Detecting plant water stress, estimating evapotranspiration, studying urban heat, and observing how ecosystems respond to drought and heat waves.
@@ -286,6 +345,8 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 
 *ECOSTRESS mapped surface temperatures in four European cities during the June 2019 heat wave. [NASA image record](https://images.nasa.gov/details/PIA23148). Credit: NASA/JPL-Caltech.*
 
+<div style="break-before: page; page-break-before: always;"></div>
+
 ### CrIS
 
 **Used for:** Providing atmospheric temperature, water-vapor, and selected trace-gas profiles that support weather forecasting and atmospheric research.
@@ -296,6 +357,8 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 
 **Example data:** NOAA STAR’s [CrIS product page](https://www.star.nesdis.noaa.gov/jpss/CrIS.php) describes CrIS spectral observations and links to calibration and monitoring products.
 
+<div style="break-before: page; page-break-before: always;"></div>
+
 ### CERES
 
 **Used for:** Measuring Earth’s top-of-atmosphere energy budget, including reflected sunlight and outgoing thermal radiation.
@@ -305,6 +368,8 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 **Key facts and limits:** CERES broadband radiometers fly on polar-orbiting Terra, Aqua, Suomi NPP, and NOAA JPSS satellites and are combined with cloud and other observations to estimate radiative fluxes. Their broad spectral channels and footprints are suited to energy-budget patterns, not fine surface detail or narrow-band spectroscopy.
 
 **Example data:** NASA Langley’s [CERES data-products page](https://ceres.larc.nasa.gov/data/) describes the radiation-budget products and provides data ordering and visualization tools.
+
+<div style="break-before: page; page-break-before: always;"></div>
 
 ## 3. Reading satellite data
 
@@ -330,6 +395,15 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 - **ASTER and ECOSTRESS:** Targeted land observations, including thermal imagery; ASTER also provides multispectral land imagery and stereo elevation data.
 - **CERES:** Broadband measurements of reflected shortwave and outgoing longwave radiation.
 
+| Product form | What it usually looks like | How to read it |
+|---|---|---|
+| Imager scene/swath | Grayscale or true/false-color region | Check band assignment, footprint, time, and whether values are reflectance or temperature |
+| Sounder spectrum/profile | Signal by wavelength, then a retrieved profile by altitude/pressure | Spectral features support a retrieval; profile is atmospheric structure, not a surface picture |
+| Lidar/radar curtain | Narrow vertical slice along a ground track | Axes show altitude and distance/time; color is backscatter/reflectivity, not map color |
+| Altimetry track/map | Height along track or gridded sea-surface anomaly | Satellite range yields surface height; wide maps combine repeated tracks |
+| Gas or ocean-color map | Color-coded retrieved concentration/property | Check units, cloud screening, and scale; mapped concentration is not a direct emission/source map |
+| Gravity/radiation map | Broad, smooth mass anomaly or energy-flux field | Gravity maps indicate mass redistribution; radiation maps report flux, not surface appearance |
+
 ### Common interpretation cautions
 
 - A false-color composite does not show what the eye would see; read its band assignment.
@@ -340,6 +414,13 @@ Larger altitude increases ground footprint for the same angular IFOV; a larger a
 - A gas map from a spectrometer is usually a retrieved atmospheric column or profile, not a direct image of the gas source.
 - A precipitation estimate, vegetation index, or surface temperature is a derived product with uncertainty.
 - High revisit frequency and high spatial detail are different capabilities; one satellite may not maximize both.
+
+| Measurement | Typical cloud interaction |
+|---|---|
+| Visible/NIR/SWIR | Clouds usually block the surface view; visible imagery needs sunlight |
+| Thermal infrared | Often detects cloud-top temperature, but opaque clouds hide the surface below |
+| Microwave radiometer/radar | Often penetrates non-precipitating clouds; rain, ice, wavelength, and surface conditions still affect the signal |
+| Optical lidar | Resolves vertical layers well, but thick clouds strongly attenuate the laser |
 
 ### Useful surface patterns
 
@@ -358,6 +439,8 @@ For comparisons over time:
 - Check whether a difference is a real change or a change in local observation time, clouds, atmosphere, or retrieval method.
 - Distinguish concentration from source emissions and surface temperature from air temperature.
 - Report uncertainty and avoid claiming causation from a map alone.
+
+<div style="break-before: page; page-break-before: always;"></div>
 
 ## 4. Climate processes
 
@@ -392,7 +475,14 @@ PACE and MODIS measure ocean color and can estimate phytoplankton-related proper
 
 ### Mission complementarity
 
-Climate processes are best studied by combining measurements. For example, CALIPSO lidar, CloudSat radar, and MODIS imagery together provide complementary information about cloud layers, particle properties, and broad context. GPM precipitation observations can be interpreted alongside GOES storm evolution. OCO-2 and TROPOMI concentration maps require atmospheric transport and surface data to investigate sources.
+| Study question | Combine | Why the combination helps |
+|---|---|---|
+| How are clouds layered and precipitating? | CALIPSO lidar + CloudSat radar + MODIS scene | Lidar finds thin layers; radar responds to larger particles/precipitation; imager provides broad context |
+| How is a storm changing? | GOES sequence + GPM precipitation products | GOES supplies frequent regional updates; GPM adds microwave rain structure and estimates |
+| What explains a gas pattern? | OCO-2/TROPOMI retrievals + wind/transport and surface data | Gas maps show columns or enhancements; transport and surface evidence help interpret sources |
+| How is energy changing? | CERES fluxes + MODIS/VIIRS cloud, snow, and surface context + CrIS atmospheric profiles | Broadband flux, scene properties, and atmospheric structure describe different parts of the energy budget |
+
+<div style="break-before: page; page-break-before: always;"></div>
 
 ## 5. Earth's energy balance
 
@@ -442,6 +532,8 @@ Land and ocean surfaces absorb and emit energy. Some energy heats the surface an
 
 Surface temperature is not the same as air temperature. A surface can heat rapidly during the day and cool at night; vegetation, moisture, wind, material, and shade affect the result.
 
+<div style="break-before: page; page-break-before: always;"></div>
+
 ## 6. Practice and answer key
 
 ### Mission and interpretation questions
@@ -477,6 +569,8 @@ Keep units consistent and show your setup.
 5. Geostationary: frequent updates over a fixed region, but usually coarser spatial detail and limited coverage away from its viewing disk.
 6. (a) CALIPSO/CALIOP; (b) GOES/ABI; (c) GRACE/GRACE-FO; (d) GPM/DPR.
 
+<div style="break-before: page; page-break-before: always;"></div>
+
 ## 7. Formula sheet and quick recall
 
 ### Formula quick reference
@@ -500,6 +594,8 @@ Use Kelvin for temperature in radiation equations, radians for angular footprint
 - **Spatial, spectral, temporal, and radiometric** resolution describe different properties.
 - **Altimetry = height; Doppler = radial motion; gravimetry = mass change; spectroscopy = composition.**
 
+<div style="break-before: page; page-break-before: always;"></div>
+
 ## 8. Competition preparation and sources
 
 ### How to prepare
@@ -508,7 +604,7 @@ For each mission, learn its **orbit, instrument, measured variable, coverage, an
 
 ### Sources and image credits
 
-- Each satellite image caption retains its linked source record and available credit information. The CALIPSO, TROPOMI, CrIS, and CERES mission cards link to official example/data pages instead of embedding an unverified image.
+- Each satellite image caption retains its linked source record and available credit information. NASA imagery is generally available for educational/informational use, but individual items may include third-party material; check the linked record and [NASA media-use guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/) before reuse or redistribution. The CALIPSO, TROPOMI, CrIS, and CERES mission cards link to official example/data pages instead of embedding an unverified image.
 - NASA Earth Observatory and NASA mission pages, including Aqua/MODIS, CALIPSO, CloudSat, GPM, OCO-2, PACE, ASTER, and ECOSTRESS.
 - NOAA GOES, Suomi NPP, JPSS, and CrIS resources.
 - ESA Sentinel-5P/TROPOMI and Aura mission resources.
